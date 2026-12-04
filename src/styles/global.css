@@ -246,8 +246,52 @@ img {
 .card-top {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
+  gap: 0.65rem;
   margin-bottom: 1rem;
+}
+
+.brand-logo-card {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
+}
+
+.brand-logo-table {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  flex-shrink: 0;
+}
+
+.brand-logo-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  flex-shrink: 0;
+}
+
+.brand-logo-hero {
+  width: 76px;
+  height: 76px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
 }
 
 .card-rank-badge {
@@ -268,7 +312,7 @@ img {
 
 .card-name-group {
   flex: 1;
-  margin-left: 0.75rem;
+  min-width: 0;
 }
 
 .card-title {
@@ -437,16 +481,16 @@ img {
 
 .ranking-table th {
   background-color: #f1f5f9;
-  padding: 1rem 1.25rem;
+  padding: 0.9rem 0.75rem;
   color: #0f172a;
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   border-bottom: 2px solid #cbd5e1;
   white-space: nowrap;
 }
 
 .ranking-table td {
-  padding: 1.1rem 1.25rem;
+  padding: 0.95rem 0.75rem;
   border-bottom: 1px solid var(--border-color);
   vertical-align: middle;
   color: var(--text-main);
@@ -484,6 +528,7 @@ img {
   margin-top: 2rem;
   margin-bottom: 1rem;
   line-height: 1.35;
+  scroll-margin-top: 88px;
 }
 
 .article-content h2 {
@@ -541,6 +586,96 @@ img {
   background: none;
   padding: 0;
   color: #f8fafc;
+}
+
+.article-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.brand-logo-inline {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.article-content th {
+  background-color: #f1f5f9;
+  color: var(--text-heading);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.72rem 0.72rem;
+  border-bottom: 2px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+.article-content td {
+  padding: 0.68rem 0.72rem;
+  border-bottom: 1px solid var(--border-color);
+  color: #334155;
+  vertical-align: middle;
+}
+
+.article-content tr:last-child td {
+  border-bottom: none;
+}
+
+.article-content tr:hover td {
+  background-color: #f8fafc;
+}
+
+.article-toc {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #2563eb;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 1.15rem 1.35rem;
+  margin-bottom: 2rem;
+}
+
+.article-toc-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.article-toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.4rem 1.25rem;
+}
+
+.article-toc-list a {
+  font-size: 0.88rem;
+  color: #1e40af;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  line-height: 1.45;
+}
+
+.article-toc-list a:hover {
+  color: #2563eb;
+  text-decoration: underline;
 }
 
 /* FAQ Accordion */
@@ -716,7 +851,17 @@ img {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1180px) {
+  .nav-links {
+    gap: 0.85rem;
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+    padding: 0.25rem 0.35rem;
+  }
+}
+
+@media (max-width: 1024px) {
   .nav-links {
     display: none;
   }
@@ -725,6 +870,11 @@ img {
   }
   .mobile-menu-btn {
     display: inline-flex;
+  }
+  .article-content table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -750,5 +900,15 @@ img {
   }
   .airport-grid {
     grid-template-columns: 1fr;
+  }
+  .brand-logo-hero {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+  }
+  .brand-logo-card {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
   }
 }

@@ -396,5 +396,58 @@ function proxy_off() {
 - **Android 手机端**：想简单直接用 **Clash Meta for Android** 或 **FlClash**；若手机老旧注重极致省电，选官方 **Sing-box (SFA)**。
 - **Linux 服务器 & 新版 OpenWrt 软路由**：**Sing-box / HomeProxy** 几乎成为新一代事实性能霸主！
 `
+  },
+  {
+    id: "cannot-access-local-lan-nas-or-company-intranet",
+    question: "开启 Clash (尤其是 TUN 模式) 后打不开群晖 NAS、局域网打印机或路由器后台怎么解决？",
+    category: "客户端与故障排查",
+    summary: "办公室和家庭 NAS 玩家的高频困扰：平时局域网内访问 192.168.1.x 群晖 SMB 共享盘、软路由后台或 `.local` 局域网打印机飞快，一打开 Clash TUN 虚拟网卡就瞬间转圈失联？一招配置放行！",
+    answer: "开启 Clash 的 TUN 虚拟网卡模式后，软件会在系统底层创建一张虚拟网关接管所有流量。如果配置中没有做好内网网段剔除（Route Exclude）与 Fake-IP 域名白名单过滤，访问家里路由器 192.168.x.x、公司内网 10.x.x.x、群晖 Synology.local 或 SMB 文件共享时，数据包就可能被虚假网关拦截甚至绕去境外代理服务器导致瞬间超时断连！解决方法：在客户端设置确认开启了【跳过局域网 (Skip Proxy / 绕过私有地址)】，并在全局拓展配置中将 .local 与私有 IP 段加入 fake-ip-filter 与 tun.route-exclude-address 列表即可恢复秒开。",
+    keywords: ["开Clash打不开NAS解决", "TUN模式局域网打印机连不上", "Clash路由器后台进不去", "fake-ip-filter局域网放行", "公司内网和VPN冲突解决"],
+    relatedAirports: [
+      { name: "微风网络 Breezenet", url: "https://edp01.breezenetaff.com/#/?code=4KDOroY0", badge: "规范YAML配置", reason: "严格遵循最新Mihomo内网直连与Fake-IP规范，默认避免篡改局域网段路由（优惠码 weifeng90）" },
+      { name: "大佬云", url: "https://vip.dalaocloud.com/#/?code=05KusH3b", badge: "办公高兼容", reason: "面向职场办公优化分流规则，兼顾企业OA内网与海外专线高速访问" }
+    ],
+    relatedFaqs: ["global-vs-rule-mode-domestic-sites", "custom-yaml-rules-and-acl4ssr-override", "clash-tun-mode-game-acceleration"],
+    detailedContent: `
+### 一、为什么开了代理，反而连不上同一个房间里的 NAS 和路由器？
+
+1. **Fake-IP 模式劫持了局域网私有域名**：当你用 \`nas.local\` 或 \`router.asus.com\` 访问设备时，如果不设防，Fake-IP 引擎会给它返回一个伪装假地址 \`198.18.0.x\`，请求根本发不到局域网物理网卡上；
+2. **系统服务/SMB 协议对延迟与路由环路极为敏感**：Windows 文件共享或公司 VPN、内网系统如果被 TUN 网卡抢了路由优先级，数据先经过代理内核绕圈，立刻超时报错！
+
+---
+
+### 二、Clash Verge Rev 一劳永逸局域网完美放行配置
+
+在 **Clash Verge Rev ➔ 订阅 ➔ 全局拓展配置 (Global Merge)** 中加入以下安全白名单：
+
+\`\`\`yaml
+dns:
+  # 防止局域网本地域名被 Fake-IP 拦截劫持
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "*.home.arpa"
+    - "router.asus.com"
+    - "miwifi.com"
+    - "*.synology.me"
+
+tun:
+  # 强制要求虚拟网卡把标准局域网段直接交还给本地物理网卡，不走内核
+  route-exclude-address:
+    - "192.168.0.0/16"
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "fc00::/7"
+
+prepend-rules:
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,local,DIRECT
+\`\`\`
+
+保存并重载配置后，无论怎么高强度开启 TUN 全局代理，家里的群晖 NAS 千兆传片、局域网打印与公司内网系统全部丝滑满速直通！
+`
   }
 ];

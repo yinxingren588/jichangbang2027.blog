@@ -197,5 +197,52 @@ WantedBy=multi-user.target
 \`\`\`
 4. 启动并导出环境变量：\`systemctl enable --now mihomo\` 后，只需 \`export https_proxy=http://127.0.0.1:7890\` 即可让终端全速下载海外源码与安装包！
 `
+  },
+  {
+    id: "ssh-git-rdp-direct-rules-on-cn-servers",
+    question: "本地电脑开启 TUN 代理后连国内阿里云/腾讯云 SSH 或 Windows 远程桌面 (RDP) 极卡怎么破？",
+    category: "开发与极客进阶",
+    summary: "运维与开发者常遇到的“发夹弯降速”坑：打开 TUN 后连自己的国内服务器 SSH 敲字符卡成 PPT、Windows 远程桌面 mstsc 频繁掉线？教你精确设置 SSH/RDP 与指定服务器 IP 强直连规则！",
+    answer: "在电脑上启用 Clash TUN 虚拟网卡且分流库将某个国内新开云厂商 IP 段识别错误（或者走默认 Fallback 兜底组绕去了香港/日本节点再折返回国内机房）时，原本只需 15ms 的阿里云/腾讯云 SSH 与 Windows RDP 远程桌面（3389端口）流量就会被送去海外“绕地球半圈回流”（即发夹绕路），导致敲一行命令行卡半秒、远程画面花屏掉线！解决办法：利用 Clash Verge 全局拓展配置，通过进程名规则把 mstsc.exe、ssh.exe 等常用运维客户端，或把你常用国内云服务器的固定公网 IP 写入 prepend-rules 最高优先级强行直连 DIRECT。",
+    keywords: ["开Clash连接阿里云SSH卡顿", "TUN模式Windows远程桌面掉线", "mstsc走直连规则配置", "国内VPS绕路香港减速", "Mihomo SSH进程直连"],
+    relatedAirports: [
+      { name: "边缘节点 EdgeNova", url: "https://work.edgenovaaff.cc/#/?code=z81zCfw1", badge: "运维极客首选", reason: "标准规范GeoIP数据库直连精准，同时海外GitHub/Docker极速秒拉（8折码 xk808）" },
+      { name: "隐形人", url: "https://varnexa.invisibleaff.com/#/?code=JF4seZUy", badge: "高精度分流", reason: "定期随库同步国内三大云厂商最新BGP网段，最大限度避免国内云IP误判进代理（8折码 yxr888）" }
+    ],
+    relatedFaqs: ["github-docker-npm-pip-slow-or-timeout-fix", "cannot-access-local-lan-nas-or-company-intranet", "custom-yaml-rules-and-acl4ssr-override"],
+    detailedContent: `
+### 一、什么是运维最痛恨的“国内机房海外绕圈 (Hairpin Routing)”？
+
+当阿里云、腾讯云或华为云刚刚分配给你一台公网 IPv4（尤其是某些新收购的广播段）时，客户端内置的 \`GeoIP CN\` 数据库可能还没来得及把该 IP 段标记为中国大陆！
+一旦开启了 **TUN 虚拟网卡模式**：
+1. 你的 SSH 客户端向阿里云（比如上海机房）发起数据包；
+2. Clash 在本地查库没查到属于 \`CN\`，于是把它塞进默认兜底节点——**先发往香港或美国节点，再由香港/美国机房公网绕回上海阿里云**！
+3. 本来 10ms 的极速运维操作，瞬间变成 200ms+ 跨国高丢包回环，\`Remote Desktop (RDP)\` 直接冻结卡死！
+
+---
+
+### 二、复制即用的极客开发者强直连白名单规则
+
+打开 **Clash Verge Rev ➔ 订阅 ➔ 全局拓展配置 (Global Merge)**，按需插入以下 \`prepend-rules\`（直接排在全部订阅规则最前面生效）：
+
+\`\`\`yaml
+prepend-rules:
+  # 1. 把你自己管理的固定国内服务器 IP 加入绝对直连白名单（最快最准）
+  - IP-CIDR,你的国内服务器IP/32,DIRECT,no-resolve
+
+  # 2. 如果你只通过 SSH/RDP 连国内机器，可直接对常用客户端进程放行直连
+  # (⚠️ 注意：如果您需要通过代理连海外 AWS/Oracle VPS，则不要直接放行整个 ssh.exe，请改用上面第 1 步指定 IP！)
+  - PROCESS-NAME,mstsc.exe,DIRECT
+  - PROCESS-NAME,AnyDesk.exe,DIRECT
+  - PROCESS-NAME,ToDesk.exe,DIRECT
+  - PROCESS-NAME,SunloginClient.exe,DIRECT
+
+  # 3. 如果有使用 Cloudflare Tunnel 或国内镜像加速库也可在此独立放行
+  - DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+  - DOMAIN-SUFFIX,qcloud.com,DIRECT
+\`\`\`
+
+> **实战建议**：如果是国内远程控管软件（如 ToDesk、向日葵、Windows 自带 \`mstsc.exe\`），永远优先将它们锁定为 \`DIRECT\`；如果是 \`SSH\` 且平时既要连国内阿里云也要连海外 AWS/Vultr，则**只把国内几台云主机的精确 IP 填入 \`IP-CIDR,x.x.x.x/32,DIRECT\`**，海外云主机继续享受 **隐形人 / 暮光加速** 的物理专线 20ms 秒连加速，两全其美！
+`
   }
 ];

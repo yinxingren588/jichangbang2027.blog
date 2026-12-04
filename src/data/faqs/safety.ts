@@ -258,5 +258,77 @@ export const SAFETY_FAQS: FaqItem[] = [
    - 在 BT 下载软件的高级设置中 **绑定指定物理本地真实网卡**（而非 Clash Tun 虚拟网卡）；
    - 或者在 Clash 覆写规则中把常见下载进程 \`PROCESS-NAME,Thunder.exe,DIRECT\` / \`PROCESS-NAME,qbittorrent.exe,DIRECT\` 加入直连白名单，既不消耗你的宝贵机场流量，速度还能直接跑满家宽千兆！
 `
+  },
+  {
+    id: "webrtc-ip-leak-and-timezone-fingerprint",
+    question: "什么是 WebRTC 真实 IP 泄漏与浏览器时区指纹穿帮？跨境电商与 AI 防关联实操指南",
+    category: "避坑与安全选购",
+    summary: "明明挂了美国住宅原生节点，为什么检测工具还是能抓出你的真实中国电信/宽带 IP 与北京时间？手把手教您关闭 Chrome/Edge WebRTC 泄漏并校准系统环境。",
+    answer: "WebRTC（网页实时通信）是现代浏览器内置的一项底层音视频通话协议。即使你在系统上开启了 Clash 全局或规则代理，部分未经过 TUN 虚拟网卡彻底接管 UDP 的普通 HTTP 代理模式中，浏览器依然可以通过 STUN 服务器绕过代理直接探测并暴露你的真实中国公网或内网 IP！此外，系统时间处于 UTC+8 北京时区、浏览器首选语言为 zh-CN 却连着美国住宅 IP，在 TikTok、PayPal、Amazon 与 Claude 风控眼里就是明显的【异地代理特征】。解决方案：开启 Clash Verge TUN 虚拟网卡强制接管全部 UDP/STUN 流量，并按需安装 WebRTC Control 插件或隔离指纹浏览器环境。",
+    keywords: ["WebRTC IP泄漏检测与关闭", "whoer伪装度100设置", "跨境电商防关联机场", "浏览器时区语言穿帮", "TikTok防风控环境伪装"],
+    relatedAirports: [
+      { name: "隐形人", url: "https://varnexa.invisibleaff.com/#/?code=JF4seZUy", badge: "双ISP纯净环境", reason: "纯净双ISP静态住宅IP配合自研防泄漏架构，Whoer与Scamalytics检测轻松满分（8折码 yxr888）" },
+      { name: "二猫云 2mao", url: "https://waaa.2maoyunaff.cc/#/?code=uHeyKG44", badge: "美国家宽定制", reason: "提供500GB美国家宽独享原生静态住宅IP定制，专为TikTok带货与店铺防关联设计（优惠码 2mao888）" },
+      { name: "光速云 LightSpeed", url: "https://mdlky.gsyaff.com/#/?code=6tRWbtgK", badge: "真实美国家宽", reason: "含美国家宽静态独享定制方案，彻底规避共享节点并发关联风险（优惠码 gsy888）" }
+    ],
+    relatedFaqs: ["dns-leak-and-dns-pollution-prevention", "claude-account-disabled-prevention-guide", "tiktok-netflix-region-unlock-guide"],
+    detailedContent: `
+### 一、一分钟自检你的伪装环境是否正在“裸奔”
+
+打开你的代理软件后，依次访问以下两大全球权威匿名度检测站点：
+1. **\`https://browserleaks.com/webrtc\`**：
+   - **重点查看 \`IP Addresses\` 一栏**：如果在下方出现了 \`Public IP Address\` 显示为国内省份运营商（或者露出了 \`192.168.x.x\` 局域网拓扑），说明存在严重的 **WebRTC 泄漏**！
+2. **\`https://whoer.net/\`**：
+   - 查看你的**伪装度评分**（重点观察 \`Time\` 系统时间与 IP 所在国时间是否相差 12~16 小时，以及 DNS 是否落在中国境内）。
+
+---
+
+### 二、三步将高价值账号环境拉满至 100% 安全等级
+
+| 检测风险项 | 为什么会被风控抓取？ | 立竿见影修复方法 |
+| :--- | :--- | :--- |
+| **WebRTC 泄漏** | Chrome/Edge 通过底层 UDP/STUN 直探真实网卡绕过了 HTTP 系统代理 | 1. 在 Clash Verge Rev 开启 **【TUN 模式】**；<br/>2. 在 Chrome 扩展商店安装开源插件 **\`WebRTC Control\`** 或关闭非必要 P2P 连接 |
+| **系统时区冲突** | IP 定位在洛杉矶（UTC-8），电脑时间却显示北京时间（UTC+8） | 若操作**亚马逊、PayPal、TikTok** 等敏感店铺，建议在独立指纹浏览器（如 AdsPower / BitBrowser）里开启「根据代理 IP 自动匹配时区与语言」 |
+| **IP 关联与黑名单** | 成百上千人同一时间用同一个廉价机场 IP 登录同一个平台 | 务必选用支持纯净双 ISP 的一线节点（如 **隐形人**），专业店铺运营则建议直接启用独享住宅家宽方案（如 **二猫云 / 光速云** 美国家宽定制） |
+`
+  },
+  {
+    id: "subconverter-security-risks-and-safe-subscription",
+    question: "第三方在线订阅转换（Subconverter）安全吗？为什么绝不要随便把机场链接放进陌生网站？",
+    category: "避坑与安全选购",
+    summary: "很多用户习惯把刚买的机场订阅粘贴到百度搜出来的“在线免费 Clash 订阅转换”网站。这无异于把银行卡密码拱手送给陌生人！深度剖析订阅 Token 泄露风险与安全替代方案。",
+    answer: "机场后台生成的个人订阅链接末尾通常带有一串核心密钥参数（例如 ?token=8f2a9c...），这串 URL 等同于你的账号登录凭证与流量钱包钥匙！一旦将它粘贴到来源不明、非个人自建的第三方“公共在线订阅转换”网站，对方服务器端后台可以 100% 明文记录你完整的订阅链接：黑心站长轻则把你的订阅拿去免费分发、几天内刷爆你花钱买的千兆流量并触发机场多设备封号审计，重则反向爬走全部专线节点配置倒卖！2027 年正规机场均已原生直出 Clash / Sing-box / 小火箭多种专属格式，客户端本地也能完成规则覆写，完全无需使用第三方网页转换工具。",
+    keywords: ["订阅转换网站安全吗", "Subconverter会偷流量吗", "订阅链接token泄露", "机场订阅转换风险", "本地分流替代订阅转换"],
+    relatedAirports: [
+      { name: "隐形人", url: "https://varnexa.invisibleaff.com/#/?code=JF4seZUy", badge: "多格式直出", reason: "仪表盘原生直接支持 Clash/Sing-box/Shadowrocket 一键导出，彻底免除第三方订阅转换" },
+      { name: "微风网络 Breezenet", url: "https://edp01.breezenetaff.com/#/?code=4KDOroY0", badge: "规则内置完善", reason: "官方内置高精度流媒体与AI分流规则集，开箱即用无需在线二次加工" }
+    ],
+    relatedFaqs: ["custom-yaml-rules-and-acl4ssr-override", "subscription-link-import-failed-fix", "free-vpn-and-cracked-nodes-security-risks"],
+    detailedContent: `
+### 一、把订阅链接放进陌生在线转换网站等于什么？
+
+仔细观察任何一家机场给你的订阅地址，结构几乎都是这样的：
+\`\`\`text
+https://api.example.com/api/v1/client/subscribe?token=a93bc78e2f1d...
+\`\`\`
+
+那个 \`token=...\` 就是**免密码直接拉取你全部专线节点、消耗你账户流量的最高通行证**。
+当你把它粘贴进网上搜索排名前列的“免费极速在线订阅转换工具”时：
+1. **后端服务器全程明文接收 HTTP 请求**：你的完整订阅 URL 瞬间躺在别人网站的访问日志甚至数据库里；
+2. **黑产“偷流池”自动收割**：不少野鸡转换站专门靠收集网友提交的订阅链接，后端定时爬虫抓取里面的节点，打包做成所谓“每日免费公益节点”去吸粉卖广告！不出三天，你自己的机场账户就会因为**几十个陌生地区 IP 同时连接、流量一夜清零**而直接被封号！
+
+---
+
+### 二、2027 年 100% 安全的现代替代方案
+
+如今已经没有任何理由冒着泄密风险去用第三方公共网页转换器：
+
+1. **直接用机场官方面板的专属按钮**：
+   包括 **隐形人、微风网络、大佬云、飞猫云** 在内的全部现代主流机场，仪表盘都自带「一键导入 Clash」、「复制 Sing-box 订阅」和「小火箭专属导入」，后端已自动为你编排好了最新的 GeoSite 分流规则；
+2. **用客户端本地的【全局拓展覆写 (Merge / Script)】**：
+   如果你觉得机场自带规则少了几条域名，只需在 **Clash Verge Rev** 本地用 [全局拓展覆写脚本](/faq/custom-yaml-rules-and-acl4ssr-override) 插入自定义规则，所有处理 100% 在你电脑本地内存完成，绝不经任何第三方服务器！
+3. **万不得已必须转换？只在自己私人服务器 Docker 开源自建**：
+   绝不使用他人部署的未知公网地址。若此前不小心将订阅放入过可疑第三方网站，请立刻登录你的机场后台点击 **【重置订阅链接 (Reset Subscription Token)】**，旧链接将瞬间作废！
+`
   }
 ];

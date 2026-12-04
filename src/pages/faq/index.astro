@@ -9,7 +9,7 @@ const breadcrumbs = [
 ];
 
 const categories = ['全部', ...FAQ_CATEGORIES];
-const hotKeywords = ['ChatGPT', 'Claude', 'IEPL', '超时', 'Apple ID', 'Cursor', 'Switch', '软路由', '跑路', 'IPv6'];
+const hotKeywords = ['ChatGPT', 'Claude', 'IEPL', '超时', 'Apple ID', 'Cursor', 'Switch', 'NAS', 'WebRTC', '订阅转换'];
 
 const categoryBadgeColors: Record<string, string> = {
   '专线与网络架构': 'background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;',
@@ -74,7 +74,7 @@ const faqPageSchema = {
         <input
           type="text"
           id="faq-search-input"
-          placeholder="🔍 输入关键词瞬时检索 45 篇硬核长文（例如：ChatGPT、Claude、超时、Cursor、Switch、旁路由、Apple ID）..."
+          placeholder={`🔍 输入关键词瞬时检索 ${FAQS_DATA.length} 篇硬核长文（例如：ChatGPT、Claude、超时、Cursor、NAS、WebRTC）...`}
           style="width: 100%; padding: 0.9rem 1.25rem; font-size: 0.95rem; border: 1px solid #cbd5e1; border-radius: var(--radius-md); outline: none; background: #ffffff; color: #0f172a; box-shadow: 0 2px 6px rgba(0,0,0,0.03);"
         />
         <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">

@@ -6,12 +6,32 @@ export async function getStaticPaths() {
   const posts = await getCollection('posts');
   return posts.map((post) => ({
     params: { slug: post.id },
-    props: { post },
+    props: { post, allPosts: posts },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, allPosts } = Astro.props;
+const { Content, headings } = await render(post);
+
+const charCount = (post.body || '').replace(/\s+/g, '').length;
+const readingMinutes = Math.max(3, Math.ceil(charCount / 520));
+
+const relatedPosts = allPosts
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => {
+    const aSameCat = a.data.category === post.data.category ? 1 : 0;
+    const bSameCat = b.data.category === post.data.category ? 1 : 0;
+    if (aSameCat !== bSameCat) return bSameCat - aSameCat;
+    return new Date(b.data.updatedDate || b.data.pubDate).getTime() - new Date(a.data.updatedDate || a.data.pubDate).getTime();
+  })
+  .slice(0, 3)
+  .map((p) => ({
+    id: p.id,
+    title: p.data.title,
+    category: p.data.category || '评测专栏',
+    pubDate: p.data.updatedDate || p.data.pubDate,
+    description: p.data.description,
+  }));
 ---
 
 <BlogPostLayout
@@ -22,6 +42,10 @@ const { Content } = await render(post);
   author={post.data.author}
   category={post.data.category}
   tags={post.data.tags}
+  readingMinutes={readingMinutes}
+  charCount={charCount}
+  headings={headings}
+  relatedPosts={relatedPosts}
 >
   <Content />
 </BlogPostLayout>

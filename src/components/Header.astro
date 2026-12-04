@@ -1,4 +1,6 @@
 ---
+import { FAQS_DATA } from '../data/faqs';
+
 interface Props {
   currentPath?: string;
 }
@@ -11,7 +13,7 @@ const navItems = [
   { name: '全品牌套餐', href: '/reviews' },
   { name: '客户端下载', href: '/clients' },
   { name: '选型指南', href: '/guide' },
-  { name: '45篇FAQ', href: '/faq' },
+  { name: `${FAQS_DATA.length}篇FAQ`, href: '/faq' },
   { name: '评测博客', href: '/posts' },
 ];
 ---

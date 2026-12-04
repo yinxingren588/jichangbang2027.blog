@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { FAQS_DATA } from '../../data/faqs';
+import { getAirportLogoByName } from '../../data/airports';
 
 export async function getStaticPaths() {
   const faqs = await getCollection('faqs');
@@ -111,14 +112,27 @@ const categoryPillColors: Record<string, string> = {
             <span>针对本问题的推荐高速机场</span>
           </h3>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
-            {rawFaq.relatedAirports.map((airport) => (
+            {rawFaq.relatedAirports.map((airport) => {
+              const logoSrc = getAirportLogoByName(airport.name);
+              return (
               <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                    <span style="font-size: 1.1rem; font-weight: 700; color: var(--text-heading);">
-                      {airport.name}
-                    </span>
-                    <span style="font-size: 0.72rem; color: #2563eb; background: #eff6ff; border: 1px solid #bfdbfe; padding: 0.15rem 0.5rem; border-radius: 9999px; font-weight: 600;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                    <div style="display: flex; align-items: center; gap: 0.55rem; min-width: 0;">
+                      {logoSrc && (
+                        <img
+                          src={logoSrc}
+                          alt={`${airport.name} Logo`}
+                          class="brand-logo-table"
+                          width="36"
+                          height="36"
+                        />
+                      )}
+                      <span style="font-size: 1.05rem; font-weight: 700; color: var(--text-heading);">
+                        {airport.name}
+                      </span>
+                    </div>
+                    <span style="font-size: 0.72rem; color: #2563eb; background: #eff6ff; border: 1px solid #bfdbfe; padding: 0.15rem 0.5rem; border-radius: 9999px; font-weight: 600; white-space: nowrap;">
                       {airport.badge}
                     </span>
                   </div>
@@ -136,7 +150,8 @@ const categoryPillColors: Record<string, string> = {
                   直达 {airport.name} 官网通道 ➔
                 </a>
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       )}

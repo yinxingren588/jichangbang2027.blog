@@ -8,13 +8,13 @@ export async function GET(context: APIContext) {
   const faqs = await getCollection('faqs');
 
   const sortedPosts = posts.sort(
-    (a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+    (a, b) => new Date(b.data.updatedDate || b.data.pubDate).getTime() - new Date(a.data.updatedDate || a.data.pubDate).getTime()
   );
 
   const items = [
     ...sortedPosts.map((post) => ({
       title: post.data.title,
-      pubDate: new Date(post.data.pubDate),
+      pubDate: new Date(post.data.updatedDate || post.data.pubDate),
       description: post.data.description,
       link: `/posts/${post.id}`,
     })),

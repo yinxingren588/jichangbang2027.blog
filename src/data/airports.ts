@@ -13,6 +13,7 @@ export interface AirportPlan {
 export interface AirportItem {
   id: string;
   name: string;
+  logo: string;
   rank: number;
   score: number;
   badge?: string;
@@ -46,6 +47,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "yinxingren",
     "name": "隐形人",
+    "logo": "/logos/invisible-network-logo.jpg",
     "rank": 1,
     "score": 9.9,
     "badge": "2027综合榜首・极致隐匿",
@@ -241,6 +243,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "muguang",
     "name": "暮光加速",
+    "logo": "/logos/feimaoyun-logo-hd.png",
     "rank": 2,
     "score": 9.8,
     "badge": "高速极光专线",
@@ -390,6 +393,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "breezenet",
     "name": "微风网络 Breezenet",
+    "logo": "/logos/breezenet-logo-hd.png",
     "rank": 3,
     "score": 9.8,
     "badge": "轻奢高速典范",
@@ -537,6 +541,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "flycat",
     "name": "飞猫云",
+    "logo": "/logos/feimaoyun-logo-hd.png",
     "rank": 4,
     "score": 9.7,
     "badge": "2027高性价比爆款",
@@ -685,6 +690,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "dalao-cloud",
     "name": "大佬云 (旗舰站)",
+    "logo": "/logos/dalaoyun-logo.svg",
     "rank": 5,
     "score": 9.7,
     "badge": "行业资深老牌",
@@ -851,6 +857,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "fly-v",
     "name": "飞V",
+    "logo": "/logos/feiv-logo-hd.png",
     "rank": 6,
     "score": 9.6,
     "badge": "新锐急速之星",
@@ -1038,6 +1045,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "lingdong",
     "name": "灵动云",
+    "logo": "/logos/lingdongyun-logo-hd.png",
     "rank": 7,
     "score": 9.6,
     "badge": "智能负载优选",
@@ -1185,6 +1193,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "wavenet",
     "name": "浪网 WaveNet",
+    "logo": "/logos/wavenet-logo.png",
     "rank": 8,
     "score": 9.6,
     "badge": "冲浪极客力荐",
@@ -1375,6 +1384,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "laddercloud",
     "name": "梯子云 LadderCloud",
+    "logo": "/logos/laddercloud-logo-hd.png",
     "rank": 9,
     "score": 9.5,
     "badge": "稳定爬梯典范",
@@ -1559,6 +1569,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "firefly",
     "name": "Firefly机场",
+    "logo": "/logos/firefly-logo-hd.png",
     "rank": 10,
     "score": 9.5,
     "badge": "萤火闪耀・轻巧迅捷",
@@ -1702,6 +1713,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "civet",
     "name": "灵猫",
+    "logo": "/logos/civet-logo-hd.png",
     "rank": 11,
     "score": 9.5,
     "badge": "机智灵敏・原生解锁",
@@ -1898,6 +1910,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "flashleap",
     "name": "闪跃 FlashLeap",
+    "logo": "/logos/flashleap-logo-hd.png",
     "rank": 12,
     "score": 9.5,
     "badge": "雷霆闪跃・瞬间加载",
@@ -2063,6 +2076,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "worryfree",
     "name": "无忧链接",
+    "logo": "/logos/worryfree-logo-hd.png",
     "rank": 13,
     "score": 9.4,
     "badge": "省心无忧・长效在线",
@@ -2231,6 +2245,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "liulian",
     "name": "榴莲云",
+    "logo": "/logos/liulianyun-logo.svg",
     "rank": 14,
     "score": 9.4,
     "badge": "香浓大带宽",
@@ -2412,6 +2427,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "dalao-vip",
     "name": "大佬云 (VIP专线)",
+    "logo": "/logos/dalaoyun-logo.svg",
     "rank": 15,
     "score": 9.4,
     "badge": "VIP定制尊享",
@@ -2578,6 +2594,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "shandianshu",
     "name": "闪电鼠",
+    "logo": "/logos/shandianshu-logo.svg",
     "rank": 16,
     "score": 9.4,
     "badge": "灵动飞速・平价首选",
@@ -2744,6 +2761,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "huanqiuti",
     "name": "环球梯",
+    "logo": "/logos/huanqiuti-logo.svg",
     "rank": 17,
     "score": 9.3,
     "badge": "环球节点覆盖",
@@ -2974,6 +2992,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "shenxing",
     "name": "神行加速",
+    "logo": "/logos/shenxing-logo.svg",
     "rank": 18,
     "score": 9.3,
     "badge": "神行千里・疾速无阻",
@@ -3139,6 +3158,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "yunjiexian",
     "name": "云界线",
+    "logo": "/logos/yunjiexian-logo.svg",
     "rank": 19,
     "score": 9.3,
     "badge": "打破边界・云游四海",
@@ -3337,6 +3357,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "kuajie",
     "name": "跨界云",
+    "logo": "/logos/kuajie-logo-hd.png",
     "rank": 20,
     "score": 9.3,
     "badge": "跨境贸易首选",
@@ -3502,6 +3523,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "xingdaomeng",
     "name": "星岛梦 StarDream",
+    "logo": "/logos/xingdaomeng-logo-hd.png",
     "rank": 21,
     "score": 9.3,
     "badge": "梦幻速度・星岛互联",
@@ -3682,6 +3704,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "gsy",
     "name": "光速云 LightSpeed",
+    "logo": "/logos/lightspeed-logo-hd.png",
     "rank": 22,
     "score": 9.2,
     "badge": "光速狂飙・超高性价比",
@@ -3840,6 +3863,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "v2yun",
     "name": "唯兔云（V2云）",
+    "logo": "/logos/v2yun-logo-hd.png",
     "rank": 23,
     "score": 9.2,
     "badge": "稳健可靠・经典V2",
@@ -4018,6 +4042,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "u1s1",
     "name": "U1S1（有一说一）",
+    "logo": "/logos/u1s1-logo-hd.png",
     "rank": 24,
     "score": 9.2,
     "badge": "诚实无套路",
@@ -4155,6 +4180,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "jilianyun",
     "name": "极连云",
+    "logo": "/logos/jilianyun-logo-hd.png",
     "rank": 25,
     "score": 9.2,
     "badge": "极致互联",
@@ -4294,6 +4320,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "quanqiuyun",
     "name": "全球云",
+    "logo": "/logos/quanqiuyun-logo-hd.png",
     "rank": 26,
     "score": 9.2,
     "badge": "寰宇畅连",
@@ -4474,6 +4501,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "guangnianti",
     "name": "光年梯",
+    "logo": "/logos/guangnianti-logo-hd.png",
     "rank": 27,
     "score": 9.1,
     "badge": "跨越光年・极速通达",
@@ -4614,6 +4642,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "sogoyun",
     "name": "Sogo云",
+    "logo": "/logos/sogo-logo-hd.png",
     "rank": 28,
     "score": 9.1,
     "badge": "潮流好用・轻快飞扬",
@@ -4795,6 +4824,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "yuzhouyun",
     "name": "宇宙云 YuZhou",
+    "logo": "/logos/yuzhou-logo-hd.png",
     "rank": 29,
     "score": 9.1,
     "badge": "浩瀚宇宙・无界探索",
@@ -4975,6 +5005,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "ermaoyun",
     "name": "二猫云 2mao",
+    "logo": "/logos/2mao-logo-hd.png",
     "rank": 30,
     "score": 9.1,
     "badge": "萌猫加速・亲民好价",
@@ -5142,6 +5173,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "yifanyun",
     "name": "一翻云 1fly",
+    "logo": "/logos/1fly-logo-hd.png",
     "rank": 31,
     "score": 9.1,
     "badge": "一键翻越・直达大洋",
@@ -5309,6 +5341,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "edgenova",
     "name": "边缘节点 EdgeNova",
+    "logo": "/logos/edgenova-logo-hd.png",
     "rank": 32,
     "score": 9.1,
     "badge": "边缘计算・低延超感",
@@ -5453,6 +5486,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "kosing",
     "name": "可信云",
+    "logo": "/logos/kosing-logo-hd.png",
     "rank": 33,
     "score": 9.1,
     "badge": "诚信为本・信誉立足",
@@ -5621,6 +5655,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "sujie",
     "name": "速界 SuJie",
+    "logo": "/logos/sujie-logo-hd.png",
     "rank": 34,
     "score": 9,
     "badge": "速度无界・驰骋全球",
@@ -5770,6 +5805,7 @@ export const AIRPORT_LIST: AirportItem[] = [
   {
     "id": "kuaili",
     "name": "快狸 KuaiLi",
+    "logo": "/logos/kuaili-logo-hd.png",
     "rank": 35,
     "score": 9,
     "badge": "敏捷如狸・超值实惠",
@@ -5942,3 +5978,18 @@ export const SEO_METRICS = {
     "ChatGPT Claude 专用低风控节点"
   ]
 };
+
+/** Resolve an AirportItem by full or prefix brand name (used by FAQ cards and cross-links). */
+export function getAirportByName(name: string): AirportItem | undefined {
+  const clean = name.trim().toLowerCase();
+  return AIRPORT_LIST.find((a) => {
+    const target = a.name.toLowerCase();
+    const baseToken = target.split(/[\s(（]/)[0];
+    return target === clean || target.startsWith(clean) || clean.startsWith(baseToken);
+  });
+}
+
+/** Resolve a verified brand logo path by brand name. */
+export function getAirportLogoByName(name: string): string | undefined {
+  return getAirportByName(name)?.logo;
+}

@@ -7,7 +7,7 @@ import { getCollection } from 'astro:content';
 
 const posts = await getCollection('posts');
 const sortedPosts = posts.sort(
-  (a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()
+  (a, b) => new Date(b.data.updatedDate || b.data.pubDate).getTime() - new Date(a.data.updatedDate || a.data.pubDate).getTime()
 );
 
 const breadcrumbs = [
@@ -48,7 +48,7 @@ const totalUrls = 8 + AIRPORT_LIST.length + sortedPosts.length + FAQS_DATA.lengt
         <a href="/reviews" class="sitemap-box-link">💰 全品牌套餐价格与优惠码中心</a>
         <a href="/clients" class="sitemap-box-link">📱 全平台开源 Clash 客户端下载中心</a>
         <a href="/guide" class="sitemap-box-link">📘 2027机场选购与防跑路避坑指南</a>
-        <a href="/faq" class="sitemap-box-link">💡 45 篇硬核 FAQ 百科知识库</a>
+        <a href="/faq" class="sitemap-box-link">💡 {FAQS_DATA.length} 篇硬核 FAQ 百科知识库</a>
         <a href="/posts" class="sitemap-box-link">📝 深度评测与技术教程博客专栏</a>
         <a href="/sitemap.xml" target="_blank" class="sitemap-box-link">🤖 标准 XML Sitemap (sitemap.xml)</a>
         <a href="/sitemap-index.xml" target="_blank" class="sitemap-box-link">📑 XML 索引文件 (sitemap-index.xml)</a>
@@ -65,8 +65,18 @@ const totalUrls = 8 + AIRPORT_LIST.length + sortedPosts.length + FAQS_DATA.lengt
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 0.75rem;">
         {AIRPORT_LIST.map((a) => (
           <a href={`/reviews/${a.id}`} class="sitemap-item-row">
-            <span style="font-weight: 700; color: var(--text-heading);">#{a.rank} {a.name}</span>
-            <span style="font-size: 0.78rem; color: #d97706; font-weight: 700;">
+            <span style="display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--text-heading); min-width: 0;">
+              <img
+                src={a.logo}
+                alt={`${a.name} Logo`}
+                class="brand-logo-sm"
+                width="24"
+                height="24"
+                style="width: 24px; height: 24px; border-radius: 6px;"
+              />
+              <span>#{a.rank} {a.name}</span>
+            </span>
+            <span style="font-size: 0.78rem; color: #d97706; font-weight: 700; white-space: nowrap;">
               {a.price} · {a.plans.length}档
             </span>
           </a>
@@ -74,7 +84,7 @@ const totalUrls = 8 + AIRPORT_LIST.length + sortedPosts.length + FAQS_DATA.lengt
       </div>
     </section>
 
-    <!-- All 5 Deep Dive Blog Posts -->
+    <!-- All Deep Dive Blog Posts -->
     <section class="content-wrapper" style="margin-bottom: 2rem;">
       <h2 style="font-size: 1.4rem; margin-top: 0; margin-bottom: 1.25rem; color: var(--text-heading);">
         📚 深度评测报告与使用教程专栏 ({sortedPosts.length} 篇 /posts/)
@@ -84,7 +94,7 @@ const totalUrls = 8 + AIRPORT_LIST.length + sortedPosts.length + FAQS_DATA.lengt
           <li style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.75rem 1rem;">
             <a href={`/posts/${post.id}`} style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; color: var(--text-heading); font-weight: 600;">
               <span>[{post.data.category}] {post.data.title}</span>
-              <span style="font-size: 0.8rem; color: #64748b;">📅 {post.data.pubDate}</span>
+              <span style="font-size: 0.8rem; color: #64748b;">📅 {post.data.updatedDate || post.data.pubDate}</span>
             </a>
           </li>
         ))}

@@ -33,10 +33,23 @@ const list = limit ? AIRPORT_LIST.slice(0, limit) : AIRPORT_LIST;
             </span>
           </td>
           <td>
-            <a href={item.reviewUrl} style="color: var(--text-heading); font-weight: 700;">
-              {item.name}
-            </a>
-            {item.badge && <div style="font-size: 0.75rem; color: #0284c7; font-weight: 600; margin-top: 0.15rem;">{item.badge}</div>}
+            <div style="display: flex; align-items: center; gap: 0.65rem;">
+              <a href={item.reviewUrl} style="flex-shrink: 0; display: inline-flex;">
+                <img
+                  src={item.logo}
+                  alt={`${item.name} Logo`}
+                  class="brand-logo-table"
+                  width="36"
+                  height="36"
+                />
+              </a>
+              <div style="min-width: 0;">
+                <a href={item.reviewUrl} style="color: var(--text-heading); font-weight: 700;">
+                  {item.name}
+                </a>
+                {item.badge && <div style="font-size: 0.75rem; color: #0284c7; font-weight: 600; margin-top: 0.15rem;">{item.badge}</div>}
+              </div>
+            </div>
           </td>
           <td>
             <span class="seo-tag" style="font-size: 0.75rem; white-space: nowrap; font-weight: 600; color: #1d4ed8; background: #eff6ff; border: 1px solid #bfdbfe;">

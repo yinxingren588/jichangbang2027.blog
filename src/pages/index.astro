@@ -8,7 +8,9 @@ import { FAQS_DATA, FAQ_CATEGORIES } from '../data/faqs';
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('posts');
-const sortedPosts = posts.sort((a, b) => new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime()).slice(0, 6);
+const sortedPosts = posts
+  .sort((a, b) => new Date(b.data.updatedDate || b.data.pubDate).getTime() - new Date(a.data.updatedDate || a.data.pubDate).getTime())
+  .slice(0, 6);
 
 const homeFaqs = FAQS_DATA.slice(0, 10);
 
@@ -290,16 +292,24 @@ const faqPageSchema = {
       </div>
       <div>
         <a href="/posts" style="color: #2563eb; font-size: 0.92rem; font-weight: 600;">
-          浏览全部文章 ➔
+          浏览全部 {posts.length} 篇深度文章 ➔
         </a>
       </div>
     </div>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
-      {sortedPosts.map((post) => (
+      {sortedPosts.map((post) => {
+        const chars = (post.body || '').replace(/\s+/g, '').length;
+        const mins = Math.max(3, Math.ceil(chars / 520));
+        return (
         <article class="airport-card" style="padding: 1.25rem;">
-          <div style="font-size: 0.78rem; color: #0284c7; font-weight: 700; margin-bottom: 0.5rem;">
-            {post.data.category}
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <span style="font-size: 0.78rem; color: #0284c7; font-weight: 700;">
+              {post.data.category}
+            </span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">
+              ⏱️ 约 {mins} 分钟
+            </span>
           </div>
           <h3 style="font-size: 1.1rem; line-height: 1.4; margin-bottom: 0.75rem;">
             <a href={`/posts/${post.id}`} style="color: var(--text-heading);" title={post.data.title}>
@@ -310,13 +320,14 @@ const faqPageSchema = {
             {post.data.description}
           </p>
           <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted);">
-            <span>📅 {post.data.pubDate}</span>
+            <span>📅 {post.data.updatedDate || post.data.pubDate}</span>
             <a href={`/posts/${post.id}`} style="color: #2563eb; font-weight: 600;">
               阅读全文 ➔
             </a>
           </div>
         </article>
-      ))}
+        );
+      })}
     </div>
   </section>
 

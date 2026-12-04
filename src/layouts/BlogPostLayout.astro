@@ -1,6 +1,22 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import { FAQS_DATA } from '../data/faqs';
+import { AIRPORT_LIST } from '../data/airports';
+
+export interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+export interface RelatedPostItem {
+  id: string;
+  title: string;
+  category: string;
+  pubDate: string;
+  description: string;
+}
 
 export interface Props {
   title: string;
@@ -11,6 +27,10 @@ export interface Props {
   category?: string;
   tags?: string[];
   canonicalUrl?: string;
+  readingMinutes?: number;
+  charCount?: number;
+  headings?: HeadingItem[];
+  relatedPosts?: RelatedPostItem[];
 }
 
 const {
@@ -21,8 +41,14 @@ const {
   author = '2027机场榜评测室',
   category = '机场评测',
   tags = ['2027机场榜', '机场推荐', '科学上网', '翻墙梯子'],
-  canonicalUrl = Astro.url.href
+  canonicalUrl = Astro.url.href,
+  readingMinutes = 6,
+  charCount = 0,
+  headings = [],
+  relatedPosts = []
 } = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth === 2);
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -90,11 +116,30 @@ const breadcrumbs = [
 
         <div style="display: flex; gap: 1.5rem; color: var(--text-muted); font-size: 0.88rem; flex-wrap: wrap;">
           <span>✍️ 作者：{author}</span>
-          <span>📅 发布时间：{pubDate}</span>
-          {updatedDate && <span>🔄 最后更新：{updatedDate}</span>}
-          <span>⏱️ 阅读建议：5-8分钟</span>
+          <span>📅 发布：{pubDate}</span>
+          {updatedDate && <span>🔄 修订：{updatedDate}</span>}
+          <span>⏱️ 约 {readingMinutes} 分钟{charCount ? `（${charCount} 字）` : ''}</span>
         </div>
       </header>
+
+      {tocHeadings.length > 0 && (
+        <nav class="article-toc" aria-label="文章目录">
+          <div class="article-toc-title">
+            <span>📑</span>
+            <span>本文核心目录导览</span>
+          </div>
+          <ul class="article-toc-list">
+            {tocHeadings.map((h) => (
+              <li>
+                <a href={`#${h.slug}`}>
+                  <span style="color: #2563eb; font-weight: 700;">#</span>
+                  <span>{h.text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <div class="article-content">
         <slot />
@@ -107,15 +152,41 @@ const breadcrumbs = [
             💡 在实际配置或使用机场时遇到具体报错？
           </div>
           <div style="font-size: 0.86rem; color: var(--text-muted);">
-            查阅我们的 45 篇硬核 FAQ 独立解决方案（涵盖 ChatGPT 1020、超时全红、Cursor 代理与软路由指南）。
+            查阅我们的 {FAQS_DATA.length} 篇硬核 FAQ 独立解决方案（涵盖 ChatGPT 1020、超时全红、Cursor 代理与软路由指南）。
           </div>
         </div>
         <a href="/faq" class="btn-secondary" style="padding: 0.5rem 1.1rem; font-size: 0.85rem; white-space: nowrap;">
-          浏览 45 篇技术排错百科 ➔
+          浏览 {FAQS_DATA.length} 篇技术排错百科 ➔
         </a>
       </div>
 
-      <footer style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      {relatedPosts.length > 0 && (
+        <section style="margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--border-color);">
+          <h3 style="font-size: 1.2rem; font-weight: 700; color: var(--text-heading); margin-bottom: 1rem;">
+            📚 延伸专栏与深度评测推荐
+          </h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem;">
+            {relatedPosts.map((rp) => (
+              <a
+                href={`/posts/${rp.id}`}
+                style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem 1.1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; transition: border-color 0.2s;"
+              >
+                <div>
+                  <div style="font-size: 0.75rem; font-weight: 700; color: #0284c7; margin-bottom: 0.3rem;">
+                    {rp.category} · {rp.pubDate}
+                  </div>
+                  <div style="font-size: 0.94rem; font-weight: 700; color: var(--text-heading); line-height: 1.4;">
+                    {rp.title}
+                  </div>
+                </div>
+                <span style="font-size: 0.8rem; color: #2563eb; font-weight: 600;">阅读全文 ➔</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <footer style="margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div style="font-size: 0.85rem; color: var(--text-muted);">
           标签：{tags.map((t) => <span style="margin-right: 0.5rem; color: #2563eb; font-weight: 500;">#{t}</span>)}
         </div>
@@ -124,7 +195,7 @@ const breadcrumbs = [
             ⬅️ 返回评测专栏
           </a>
           <a href="/ranking" class="btn-primary" style="font-size: 0.85rem; padding: 0.45rem 1rem;">
-            查看【2027机场榜】35家完整榜单 ➔
+            查看【2027机场榜】{AIRPORT_LIST.length}家完整榜单 ➔
           </a>
         </div>
       </footer>
