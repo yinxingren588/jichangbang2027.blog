@@ -1,6 +1,11 @@
 ---
-import { SEO_METRICS } from '../data/airports';
+import { AIRPORT_LIST, SEO_METRICS } from '../data/airports';
 import { FAQS_DATA } from '../data/faqs';
+import { getCollection } from 'astro:content';
+
+const latestPosts = (await getCollection('posts'))
+  .sort((a, b) => new Date(b.data.updatedDate || b.data.pubDate).getTime() - new Date(a.data.updatedDate || a.data.pubDate).getTime())
+  .slice(0, 6);
 ---
 
 <footer class="site-footer">
@@ -22,7 +27,7 @@ import { FAQS_DATA } from '../data/faqs';
         <h4>快速导航</h4>
         <ul>
           <li><a href="/">2027机场榜首页</a></li>
-          <li><a href="/ranking">2027年度机场排行榜 (35家)</a></li>
+          <li><a href="/ranking">2027年度机场排行榜 ({AIRPORT_LIST.length}家)</a></li>
           <li><a href="/reviews">全品牌套餐价格与优惠码中心</a></li>
           <li><a href="/clients">全平台 Clash 客户端安全下载</a></li>
           <li><a href="/guide">新手选购与避坑指南</a></li>
@@ -32,14 +37,15 @@ import { FAQS_DATA } from '../data/faqs';
       </div>
 
       <div class="footer-col">
-        <h4>热门专栏与高频排错</h4>
+        <h4>最新专栏与深度评测</h4>
         <ul>
-          <li><a href="/posts/2027-chatgpt-claude-residential-ip-airport">ChatGPT/Claude住宅IP防封推荐</a></li>
-          <li><a href="/posts/2027-cross-border-ecommerce-tiktok-node-guide">跨境电商/TikTok独享家宽指南</a></li>
-          <li><a href="/posts/2027-soft-router-openwrt-whole-home-proxy-guide">OpenWrt旁路由全屋分流教程</a></li>
-          <li><a href="/posts/2027-developer-proxy-github-docker-cursor-terminal-guide">程序员Cursor/Git/Docker加速</a></li>
-          <li><a href="/posts/2027-unexpired-pay-as-you-go-backup-airport-collection">永久不限时按量买断备灾清单</a></li>
-          <li><a href="/posts/2027-telecom-unicom-mobile-isp-network-optimization">三网163/9929/CMIN2测绘指南</a></li>
+          {latestPosts.map((post) => (
+            <li>
+              <a href={`/posts/${post.id}`} title={post.data.title}>
+                {post.data.title.length > 22 ? post.data.title.slice(0, 22) + '…' : post.data.title}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 

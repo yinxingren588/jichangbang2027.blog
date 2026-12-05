@@ -63,9 +63,9 @@ const faqPageSchema = {
   <section class="hero-section">
     <div class="container">
       <div class="hero-pill">
-        <span>🚀 2027最新实测更新</span>
+        <span>🚀 2026年12月5日最新实测校准</span>
         <span style="color: #94a3b8;">|</span>
-        <span>全网深度监测 {AIRPORT_LIST.length} 款精选机场 · {FAQS_DATA.length} 篇排错百科</span>
+        <span>全网深度监测 {AIRPORT_LIST.length} 款精选机场 · {posts.length} 篇深度长文 · {FAQS_DATA.length} 篇排错百科</span>
       </div>
 
       <h1 class="hero-title">
@@ -81,7 +81,7 @@ const faqPageSchema = {
           🔥 立即查看2027机场排行榜
         </a>
         <a href="/reviews" class="btn-secondary" style="font-size: 0.98rem; padding: 0.72rem 1.35rem;">
-          💰 35家套餐价格与优惠码明细
+          💰 {AIRPORT_LIST.length}家套餐价格与优惠码明细
         </a>
         <a href="/clients" class="btn-secondary" style="font-size: 0.98rem; padding: 0.72rem 1.35rem;">
           📱 官方客户端下载
@@ -274,7 +274,7 @@ const faqPageSchema = {
         </div>
 
         <blockquote>
-          <strong>2027机场榜评测室提示：</strong> 选购机场永远牢记“一分钱一分货”，不要盲目贪图“几元包年”的劣质节点，主力优先选用高品质专线（如隐形人、暮光加速、大佬云），辅以平价大流量备用（如飞猫云、闪电鼠、快狸），是保障全天候不断网的<a href="/faq/double-airport-strategy">双持最佳策略</a>。
+          <strong>2027机场榜评测室提示：</strong> 选购机场永远牢记“一分钱一分货”，不要盲目贪图“几元包年”的劣质节点，主力优先选用高品质专线（如隐形人、暮光加速、大佬云），辅以平价大流量备用（如飞猫云、闪电鼠、快狸），是保障全天候不断网的<a href="/faq/double-airport-strategy">双持最佳策略</a>。延伸阅读：<a href="/posts/2027-streaming-4k-8k-gaming-low-latency-airport-review">4K/8K流媒体与低延迟游戏评测</a> · <a href="/posts/2027-mihomo-singbox-dns-ruleset-routing-engineering-guide">Mihomo/Sing-box高级分流白皮书</a>。
         </blockquote>
       </div>
     </article>
@@ -304,9 +304,16 @@ const faqPageSchema = {
         return (
         <article class="airport-card" style="padding: 1.25rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-            <span style="font-size: 0.78rem; color: #0284c7; font-weight: 700;">
-              {post.data.category}
-            </span>
+            <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+              <span style="font-size: 0.78rem; color: #0284c7; font-weight: 700;">
+                {post.data.category}
+              </span>
+              {post.data.featured && (
+                <span style="font-size: 0.7rem; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 0.08rem 0.45rem; border-radius: 9999px; font-weight: 700;">
+                  ★ 精选
+                </span>
+              )}
+            </div>
             <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">
               ⏱️ 约 {mins} 分钟
             </span>
@@ -355,7 +362,7 @@ const faqPageSchema = {
         const meta = categoryIcons[cat] || { icon: '📘', desc: '' };
         return (
           <a
-            href="/faq"
+            href={`/faq?cat=${encodeURIComponent(cat)}`}
             style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 0.9rem 1.1rem; display: flex; align-items: flex-start; gap: 0.75rem; box-shadow: 0 1px 2px rgba(0,0,0,0.03); transition: border-color 0.2s;"
           >
             <span style="font-size: 1.4rem; line-height: 1;">{meta.icon}</span>

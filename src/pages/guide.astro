@@ -6,6 +6,16 @@ const breadcrumbs = [
   { name: '首页', url: '/' },
   { name: '选购与避坑指南', url: '/guide' }
 ];
+
+const guideSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  'headline': '2027年科学上网机场选购与避坑全指南：从入门到精通',
+  'datePublished': '2026-11-20',
+  'dateModified': '2026-12-05',
+  'author': { '@type': 'Organization', 'name': '2027机场榜技术专家组' },
+  'publisher': { '@type': 'Organization', 'name': '2027机场榜' }
+};
 ---
 
 <BaseLayout
@@ -13,6 +23,9 @@ const breadcrumbs = [
   description="2027年新手如何选择最适合自己的科学上网机场？本文详细拆解IEPL专线与BGP中转的区别、避免机场跑路的实用法则、三大运营商网络匹配、客户端安装流程与流媒体/ChatGPT原生住宅IP选购技巧。"
   keywords={['2027机场选购指南', '机场避坑指南', '2027机场榜', '翻墙新手教程', 'IPLC专线怎么选', '防跑路指南', '科学上网客户端配置']}
   canonicalUrl="https://jichangbang2027.blog/guide"
+  ogType="article"
+  modifiedTime="2026-12-05"
+  schema={guideSchema}
 >
   <div class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
     <Breadcrumb items={breadcrumbs} />
@@ -24,7 +37,7 @@ const breadcrumbs = [
           2027年科学上网机场选购与避坑全指南：从入门到精通
         </h1>
         <p style="color: var(--text-muted); font-size: 0.95rem;">
-          作者：<strong>2027机场榜技术专家组</strong> | 更新时间：2027最新实测版
+          作者：<strong>2027机场榜技术专家组</strong> | 更新时间：2026-12-05 (2027最新实测版)
         </p>
       </header>
 
@@ -94,7 +107,7 @@ const breadcrumbs = [
             </tbody>
           </table>
         </div>
-        <p style="font-size:0.9rem; color:#475569;">📱 客户端还没下载？请前往 <a href="/clients"><strong>【官方开源 Clash / 小火箭安全下载中心】</strong></a> 获取最新正版安装包。</p>
+        <p style="font-size:0.9rem; color:#475569;">📱 客户端还没下载？请前往 <a href="/clients"><strong>【官方开源 Clash / 小火箭安全下载中心】</strong></a> 获取最新正版安装包；想要进阶流媒体 4K/8K 与游戏主机加速或高级分流脚本，推荐阅读 <a href="/posts/2027-streaming-4k-8k-gaming-low-latency-airport-review"><strong>《4K/8K流媒体与低延迟游戏评测》</strong></a> 与 <a href="/posts/2027-mihomo-singbox-dns-ruleset-routing-engineering-guide"><strong>《Mihomo/Sing-box高级分流白皮书》</strong></a>。</p>
 
         <h2>五、新手快速排错备忘录</h2>
         <p>若配置后无法正常翻墙，请按以下顺序快速自查：</p>

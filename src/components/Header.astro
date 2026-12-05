@@ -1,5 +1,6 @@
 ---
 import { FAQS_DATA } from '../data/faqs';
+import { AIRPORT_LIST } from '../data/airports';
 
 interface Props {
   currentPath?: string;
@@ -9,7 +10,7 @@ const { currentPath = Astro.url.pathname } = Astro.props;
 
 const navItems = [
   { name: '首页', href: '/' },
-  { name: '35家排行榜', href: '/ranking' },
+  { name: `${AIRPORT_LIST.length}家排行榜`, href: '/ranking' },
   { name: '全品牌套餐', href: '/reviews' },
   { name: '客户端下载', href: '/clients' },
   { name: '选型指南', href: '/guide' },
@@ -81,7 +82,7 @@ const navItems = [
         </a>
       ))}
       <a href="/ranking" class="btn-primary" style="margin-top: 0.5rem; justify-content: center; padding: 0.65rem 1rem;">
-        🔥 查看全部 35 家 2027 完整榜单
+        🔥 查看全部 {AIRPORT_LIST.length} 家 2027 完整榜单
       </a>
     </div>
   </div>

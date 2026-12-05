@@ -6,33 +6,179 @@ import { AIRPORT_LIST } from '../../data/airports';
 
 const breadcrumbs = [
   { name: '首页', url: '/' },
-  { name: '35家机场详细评测与套餐目录', url: '/reviews' }
+  { name: `${AIRPORT_LIST.length}家机场详细评测与套餐目录`, url: '/reviews' }
 ];
+
+const categories = ['all', '专线旗舰', '高性价比', 'AI原生住宅', '低延迟电竞', '平价轻量'] as const;
+const couponCount = AIRPORT_LIST.filter((a) => Boolean(a.couponCode)).length;
 ---
 
 <BaseLayout
-  title="2027机场榜全品牌详细评测与完整价格配套目录 - 35家官网直达"
-  description="汇总2027机场榜全部35家科学上网机场的独立详细评测报告：完整各档流量套餐价目表、独家8折/7折优惠码、IPLC/IEPL专线测试与官方安全注册直达。"
+  title={`2027机场榜全品牌详细评测与完整价格配套目录 - ${AIRPORT_LIST.length}家官网直达`}
+  description={`汇总2027机场榜全部${AIRPORT_LIST.length}家科学上网机场的独立详细评测报告：完整各档流量套餐价目表、独家8折/7折优惠码、IPLC/IEPL专线测试与官方安全注册直达。`}
   keywords={['2027机场评测大全', '机场优惠码汇总', '机场流量套餐价格表', '隐形人评测', '暮光加速套餐']}
   canonicalUrl="https://jichangbang2027.blog/reviews"
 >
   <div class="container" style="padding-top: 2rem; padding-bottom: 4rem;">
     <Breadcrumb items={breadcrumbs} />
 
-    <header style="margin-bottom: 2.5rem; text-align: center;">
-      <div class="hero-pill">📋 35 份独立深度评测档案 · 完整价目表与优惠码汇总</div>
+    <header style="margin-bottom: 2.25rem; text-align: center;">
+      <div class="hero-pill">📋 {AIRPORT_LIST.length} 份独立深度评测档案 · 完整价目表与优惠码汇总</div>
       <h1 class="hero-title" style="font-size: 2.3rem;">
         2027机场榜：全品牌评测报告与套餐配套中心
       </h1>
       <p class="hero-desc" style="max-width: 780px;">
-        点击任意品牌下方【查看完整套餐与评测】，即可查看该服务商从年付学生特惠包、月付主力到永不过期按量买断包的全部详细资费与专属优惠码。
+        点击任意品牌下方【几档套餐】，即可查看该服务商从年付学生特惠包、月付主力到永不过期按量买断包的全部详细资费与专属优惠码。
       </p>
+
+      <!-- Interactive Search + Category & Coupon Filters -->
+      <div style="max-width: 720px; margin: 1.5rem auto 1rem;">
+        <input
+          type="text"
+          id="reviews-search-input"
+          placeholder="🔍 检索品牌名、优惠码、线路或关键词（例如：隐形人、yxr888、IEPL、买断、家宽）..."
+          style="width: 100%; padding: 0.8rem 1.25rem; font-size: 0.95rem; border: 1px solid #cbd5e1; border-radius: var(--radius-md); outline: none; background: #ffffff; color: #0f172a; box-shadow: 0 2px 6px rgba(0,0,0,0.03);"
+        />
+      </div>
+
+      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem;">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`reviews-filter-btn ${idx === 0 ? 'active' : ''}`}
+            data-cat={cat}
+          >
+            {cat === 'all'
+              ? `🌟 全部品牌 (${AIRPORT_LIST.length})`
+              : `${cat} (${AIRPORT_LIST.filter((a) => a.categoryTag === cat).length})`}
+          </button>
+        ))}
+        <button type="button" id="reviews-coupon-toggle" class="reviews-filter-btn" data-active="0">
+          🎟️ 仅看含专属优惠码 ({couponCount})
+        </button>
+      </div>
+
+      <div id="reviews-match-count" style="margin-top: 0.85rem; font-size: 0.85rem; font-weight: 600; color: #2563eb;">
+        当前展示全部 {AIRPORT_LIST.length} 家实测品牌档案
+      </div>
     </header>
 
-    <div class="airport-grid">
+    <div class="airport-grid" id="reviews-grid">
       {AIRPORT_LIST.map((airport) => (
         <AirportCard airport={airport} />
       ))}
     </div>
+
+    <div id="reviews-empty-state" style="display: none; text-align: center; padding: 3rem 1rem; margin: 2rem 0; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: var(--radius-md);">
+      <p style="font-size: 1.1rem; font-weight: 700; color: var(--text-heading); margin-bottom: 0.5rem;">未找到符合条件的品牌套餐</p>
+      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">请尝试更换搜索词或重置优惠码与分类筛选。</p>
+      <button type="button" id="reset-reviews-filters" class="btn-secondary" style="padding: 0.45rem 1.1rem; font-size: 0.85rem;">
+        🔄 重置并显示全部 {AIRPORT_LIST.length} 家品牌
+      </button>
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  .reviews-filter-btn {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 0.45rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+  }
+  .reviews-filter-btn:hover {
+    color: #2563eb;
+    border-color: #93c5fd;
+    background: #eff6ff;
+  }
+  .reviews-filter-btn.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
+  }
+  #reviews-coupon-toggle.active {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+  }
+</style>
+
+<script>
+  const catBtns = document.querySelectorAll('.reviews-filter-btn[data-cat]');
+  const couponBtn = document.getElementById('reviews-coupon-toggle');
+  const searchInput = document.getElementById('reviews-search-input') as HTMLInputElement | null;
+  const cards = document.querySelectorAll('#reviews-grid .airport-card');
+  const countEl = document.getElementById('reviews-match-count');
+  const emptyEl = document.getElementById('reviews-empty-state');
+  const resetBtn = document.getElementById('reset-reviews-filters');
+
+  let activeCat = 'all';
+  let onlyCoupon = false;
+  let query = '';
+
+  function applyReviewsFilter() {
+    let visible = 0;
+    cards.forEach((card) => {
+      const el = card as HTMLElement;
+      const cat = el.getAttribute('data-category') || '';
+      const hasCoupon = el.getAttribute('data-has-coupon') === '1';
+      const text = (el.textContent || '').toLowerCase();
+
+      const okCat = activeCat === 'all' || cat === activeCat;
+      const okCoupon = !onlyCoupon || hasCoupon;
+      const okQuery = !query || text.includes(query);
+
+      if (okCat && okCoupon && okQuery) {
+        el.style.display = 'flex';
+        visible++;
+      } else {
+        el.style.display = 'none';
+      }
+    });
+
+    if (countEl) countEl.textContent = `当前筛选匹配：${visible} 家实测品牌档案`;
+    if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.getAttribute('data-cat') || 'all';
+      applyReviewsFilter();
+    });
+  });
+
+  if (couponBtn) {
+    couponBtn.addEventListener('click', () => {
+      onlyCoupon = !onlyCoupon;
+      couponBtn.classList.toggle('active', onlyCoupon);
+      applyReviewsFilter();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      query = (e.target as HTMLInputElement).value.trim().toLowerCase();
+      applyReviewsFilter();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (searchInput) searchInput.value = '';
+      query = '';
+      activeCat = 'all';
+      onlyCoupon = false;
+      catBtns.forEach((b) => b.classList.remove('active'));
+      if (catBtns.length > 0) catBtns[0].classList.add('active');
+      couponBtn?.classList.remove('active');
+      applyReviewsFilter();
+    });
+  }
+</script>

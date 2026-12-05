@@ -32,6 +32,16 @@ const props = Astro.props;
     </main>
     <Footer />
 
+    <!-- Back to Top Floating Button -->
+    <button
+      type="button"
+      id="back-to-top-btn"
+      aria-label="回到顶部"
+      title="回到顶部"
+    >
+      ↑ 顶部
+    </button>
+
     <!-- Global Coupon Copy Toast & Click Handler -->
     <div id="coupon-toast" style="position: fixed; bottom: 24px; right: 24px; z-index: 100; background: #0f172a; color: #ffffff; padding: 0.75rem 1.25rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none; align-items: center; gap: 0.5rem;">
       <span style="color: #34d399;">✓</span>
@@ -39,22 +49,28 @@ const props = Astro.props;
     </div>
 
     <script>
+      async function copyText(text: string) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const tmp = document.createElement('textarea');
+          tmp.value = text;
+          tmp.style.position = 'fixed';
+          tmp.style.opacity = '0';
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand('copy');
+          document.body.removeChild(tmp);
+        }
+      }
+
       document.addEventListener('click', async (e) => {
         const target = (e.target as HTMLElement)?.closest('[data-copy-coupon]') as HTMLElement | null;
         if (!target) return;
         const code = target.getAttribute('data-copy-coupon');
         if (!code) return;
 
-        try {
-          await navigator.clipboard.writeText(code);
-        } catch {
-          const tmp = document.createElement('input');
-          tmp.value = code;
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand('copy');
-          document.body.removeChild(tmp);
-        }
+        await copyText(code);
 
         const toast = document.getElementById('coupon-toast');
         const msg = document.getElementById('coupon-toast-msg');
@@ -66,6 +82,50 @@ const props = Astro.props;
           }, 2600);
         }
       });
+
+      // Enhance article tables (responsive horizontal scroll) and code blocks (copy button)
+      document.querySelectorAll('.article-content table').forEach((table) => {
+        if (table.parentElement?.classList.contains('table-scroll')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'table-scroll';
+        table.parentNode?.insertBefore(wrapper, table);
+        wrapper.appendChild(table);
+      });
+
+      document.querySelectorAll('.article-content pre').forEach((pre) => {
+        if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'code-block-wrapper';
+        pre.parentNode?.insertBefore(wrapper, pre);
+        wrapper.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = '复制代码';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.textContent || pre.textContent || '';
+          await copyText(code);
+          btn.textContent = '✓ 已复制';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = '复制代码';
+            btn.classList.remove('copied');
+          }, 2000);
+        });
+        wrapper.appendChild(btn);
+      });
+
+      // Back to top button visibility & smooth scroll
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      if (backToTopBtn) {
+        window.addEventListener('scroll', () => {
+          backToTopBtn.classList.toggle('visible', window.scrollY > 420);
+        }, { passive: true });
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
     </script>
   </body>
 </html>

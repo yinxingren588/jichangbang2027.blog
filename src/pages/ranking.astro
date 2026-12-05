@@ -62,6 +62,12 @@ const rankingSchema = {
         <button class="filter-btn" data-filter="平价轻量">⚡ 平价轻量 ({AIRPORT_LIST.filter(a => a.categoryTag === '平价轻量').length})</button>
       </div>
 
+      <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; align-items: center;">
+        <button type="button" id="toggle-coupon-only" class="quick-toggle-btn">🎟️ 仅看含优惠码</button>
+        <button type="button" id="toggle-forever-only" class="quick-toggle-btn">♾️ 含永久买断包</button>
+        <button type="button" id="toggle-price-sort" class="quick-toggle-btn">↕️ 起步价从低到高</button>
+      </div>
+
       <div id="ranking-match-count" style="margin-top: 0.85rem; font-size: 0.85rem; font-weight: 600; color: #2563eb;">
         当前共展示全部 {AIRPORT_LIST.length} 款实测机场
       </div>
@@ -134,20 +140,50 @@ const rankingSchema = {
     border-color: transparent;
     box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
   }
+  .quick-toggle-btn {
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    color: #475569;
+    padding: 0.36rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .quick-toggle-btn:hover {
+    border-color: #93c5fd;
+    color: #2563eb;
+    background: #eff6ff;
+  }
+  .quick-toggle-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-style: solid;
+    border-color: #0f172a;
+  }
 </style>
 
 <script>
   function setupFilters() {
     const buttons = document.querySelectorAll('.filter-btn');
     const searchInput = document.getElementById('ranking-search-input') as HTMLInputElement | null;
-    const cards = document.querySelectorAll('.airport-card');
-    const rows = document.querySelectorAll('.ranking-table tbody tr');
+    const cardsGrid = document.getElementById('all-cards-grid');
+    const tableBody = document.querySelector('.ranking-table tbody');
+    const cards = Array.from(document.querySelectorAll('.airport-card')) as HTMLElement[];
+    const rows = Array.from(document.querySelectorAll('.ranking-table tbody tr')) as HTMLElement[];
     const countLabel = document.getElementById('ranking-match-count');
     const emptyState = document.getElementById('ranking-empty-state');
     const resetBtn = document.getElementById('reset-ranking-filters');
+    const couponToggle = document.getElementById('toggle-coupon-only');
+    const foreverToggle = document.getElementById('toggle-forever-only');
+    const priceSortToggle = document.getElementById('toggle-price-sort');
 
     let currentCategory = 'all';
     let currentQuery = '';
+    let onlyCoupon = false;
+    let onlyForever = false;
+    let sortByPrice = false;
 
     // Support ?q= query string search (for SearchAction & direct links)
     const params = new URLSearchParams(window.location.search);
@@ -157,17 +193,38 @@ const rankingSchema = {
       currentQuery = qParam.trim().toLowerCase();
     }
 
+    function applySort() {
+      const sortFn = (a: HTMLElement, b: HTMLElement) => {
+        if (sortByPrice) {
+          const pa = parseFloat(a.getAttribute('data-price') || '999');
+          const pb = parseFloat(b.getAttribute('data-price') || '999');
+          if (pa !== pb) return pa - pb;
+        }
+        return parseInt(a.getAttribute('data-rank') || '999', 10) - parseInt(b.getAttribute('data-rank') || '999', 10);
+      };
+
+      if (tableBody) {
+        [...rows].sort(sortFn).forEach((r) => tableBody.appendChild(r));
+      }
+      if (cardsGrid) {
+        [...cards].sort(sortFn).forEach((c) => cardsGrid.appendChild(c));
+      }
+    }
+
     function applyFilters() {
       let visibleCards = 0;
 
-      cards.forEach((card) => {
-        const el = card as HTMLElement;
+      cards.forEach((el) => {
         const cardCat = el.getAttribute('data-category') || '';
+        const hasCoupon = el.getAttribute('data-has-coupon') === '1';
+        const hasForever = el.getAttribute('data-has-forever') === '1';
         const text = (el.textContent || '').toLowerCase();
         const matchCat = currentCategory === 'all' || cardCat === currentCategory;
+        const matchCoupon = !onlyCoupon || hasCoupon;
+        const matchForever = !onlyForever || hasForever;
         const matchQuery = !currentQuery || text.includes(currentQuery);
 
-        if (matchCat && matchQuery) {
+        if (matchCat && matchCoupon && matchForever && matchQuery) {
           el.style.display = 'flex';
           visibleCards++;
         } else {
@@ -175,14 +232,17 @@ const rankingSchema = {
         }
       });
 
-      rows.forEach((row) => {
-        const el = row as HTMLElement;
+      rows.forEach((el) => {
         const rowCat = el.getAttribute('data-category') || '';
+        const hasCoupon = el.getAttribute('data-has-coupon') === '1';
+        const hasForever = el.getAttribute('data-has-forever') === '1';
         const text = (el.textContent || '').toLowerCase();
         const matchCat = currentCategory === 'all' || rowCat === currentCategory;
+        const matchCoupon = !onlyCoupon || hasCoupon;
+        const matchForever = !onlyForever || hasForever;
         const matchQuery = !currentQuery || text.includes(currentQuery);
 
-        el.style.display = (matchCat && matchQuery) ? '' : 'none';
+        el.style.display = (matchCat && matchCoupon && matchForever && matchQuery) ? '' : 'none';
       });
 
       if (countLabel) {
@@ -202,6 +262,31 @@ const rankingSchema = {
       });
     });
 
+    if (couponToggle) {
+      couponToggle.addEventListener('click', () => {
+        onlyCoupon = !onlyCoupon;
+        couponToggle.classList.toggle('active', onlyCoupon);
+        applyFilters();
+      });
+    }
+
+    if (foreverToggle) {
+      foreverToggle.addEventListener('click', () => {
+        onlyForever = !onlyForever;
+        foreverToggle.classList.toggle('active', onlyForever);
+        applyFilters();
+      });
+    }
+
+    if (priceSortToggle) {
+      priceSortToggle.addEventListener('click', () => {
+        sortByPrice = !sortByPrice;
+        priceSortToggle.classList.toggle('active', sortByPrice);
+        priceSortToggle.textContent = sortByPrice ? '✓ 已按起步价从低到高' : '↕️ 起步价从低到高';
+        applySort();
+      });
+    }
+
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         currentQuery = (e.target as HTMLInputElement).value.trim().toLowerCase();
@@ -214,8 +299,18 @@ const rankingSchema = {
         if (searchInput) searchInput.value = '';
         currentQuery = '';
         currentCategory = 'all';
+        onlyCoupon = false;
+        onlyForever = false;
+        sortByPrice = false;
         buttons.forEach((b) => b.classList.remove('active'));
         if (buttons.length > 0) buttons[0].classList.add('active');
+        couponToggle?.classList.remove('active');
+        foreverToggle?.classList.remove('active');
+        if (priceSortToggle) {
+          priceSortToggle.classList.remove('active');
+          priceSortToggle.textContent = '↕️ 起步价从低到高';
+        }
+        applySort();
         applyFilters();
       });
     }

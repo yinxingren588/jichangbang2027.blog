@@ -36,8 +36,17 @@ const breadcrumbs = [
         深入解析 2027 年科学上网网络技术前沿，为您带来一手严谨的三网节点测速、底层传输协议解析、AI原生住宅防封与客户端避坑干货。
       </p>
 
-      <!-- Category Filter Tabs -->
-      <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem;">
+      <!-- Search Input & Category Filter Tabs -->
+      <div style="max-width: 680px; margin: 1.5rem auto 1rem;">
+        <input
+          type="text"
+          id="posts-search-input"
+          placeholder="🔍 搜索文章关键词、品牌名或技术栈（如：Mihomo、Netflix、TikTok、Cursor、IEPL）..."
+          style="width: 100%; padding: 0.78rem 1.2rem; font-size: 0.93rem; border: 1px solid #cbd5e1; border-radius: var(--radius-md); outline: none; background: #ffffff; color: #0f172a; box-shadow: 0 2px 6px rgba(0,0,0,0.03);"
+        />
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem;">
         {postCategories.map((cat, idx) => (
           <button
             type="button"
@@ -49,6 +58,10 @@ const breadcrumbs = [
           </button>
         ))}
       </div>
+
+      <div id="posts-match-counter" style="margin-top: 0.85rem; font-size: 0.85rem; font-weight: 600; color: #2563eb;">
+        当前展示全部 {sortedPosts.length} 篇深度文章
+      </div>
     </header>
 
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.75rem;" id="posts-grid">
@@ -56,11 +69,18 @@ const breadcrumbs = [
         const chars = (post.body || '').replace(/\s+/g, '').length;
         const mins = Math.max(3, Math.ceil(chars / 520));
         return (
-        <article class="airport-card post-card-item" data-cat={post.data.category || '其他'} style="display: flex; flex-direction: column;">
+        <article class="airport-card post-card-item" data-cat={post.data.category || '其他'} data-search={`${post.data.title} ${post.data.description} ${(post.data.tags || []).join(' ')} ${post.data.category || ''}`.toLowerCase()} style="display: flex; flex-direction: column;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; gap: 0.5rem;">
-            <span class="brand-badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
-              {post.data.category}
-            </span>
+            <div style="display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;">
+              <span class="brand-badge" style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;">
+                {post.data.category}
+              </span>
+              {post.data.featured && (
+                <span style="font-size: 0.72rem; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; padding: 0.12rem 0.5rem; border-radius: 9999px; font-weight: 700;">
+                  ★ 精选置顶
+                </span>
+              )}
+            </div>
             <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 500; white-space: nowrap;">
               📅 {post.data.updatedDate || post.data.pubDate} · ⏱️ {mins}分钟
             </span>
@@ -93,6 +113,14 @@ const breadcrumbs = [
       })}
     </div>
 
+    <div id="posts-empty-state" style="display: none; text-align: center; padding: 3rem 1rem; margin-top: 1.5rem; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: var(--radius-md);">
+      <p style="font-size: 1.08rem; font-weight: 700; color: var(--text-heading); margin-bottom: 0.5rem;">未找到匹配的技术文章</p>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">请尝试更换简短关键词（例如：IEPL、ChatGPT、Netflix、Mihomo），或点击重置筛选。</p>
+      <button type="button" id="reset-posts-filters" class="btn-secondary" style="padding: 0.45rem 1.1rem; font-size: 0.85rem;">
+        🔄 查看全部 {sortedPosts.length} 篇文章
+      </button>
+    </div>
+
     <!-- Link Banner to Standalone FAQ Guides -->
     <div class="content-wrapper" style="margin-top: 3.5rem; text-align: center; background: #f8fafc;">
       <h3 style="color: var(--text-heading); margin-bottom: 0.75rem;">查找具体报错排查、客户端设置或软路由硬件疑问？</h3>
@@ -109,19 +137,65 @@ const breadcrumbs = [
   <script>
     const postBtns = document.querySelectorAll('.post-filter-btn');
     const postCards = document.querySelectorAll('.post-card-item');
+    const postSearch = document.getElementById('posts-search-input') as HTMLInputElement | null;
+    const postCounter = document.getElementById('posts-match-counter');
+    const postEmpty = document.getElementById('posts-empty-state');
+    const postReset = document.getElementById('reset-posts-filters');
+
+    let currentPostCat = '全部文章';
+    let currentPostQuery = '';
+
+    function applyPostFilters() {
+      let visible = 0;
+      postCards.forEach((card) => {
+        const el = card as HTMLElement;
+        const cardCat = el.getAttribute('data-cat') || '';
+        const searchData = el.getAttribute('data-search') || '';
+        const matchCat = currentPostCat === '全部文章' || cardCat === currentPostCat;
+        const matchQuery = !currentPostQuery || searchData.includes(currentPostQuery);
+
+        if (matchCat && matchQuery) {
+          el.style.display = 'flex';
+          visible++;
+        } else {
+          el.style.display = 'none';
+        }
+      });
+
+      if (postCounter) {
+        postCounter.textContent = `当前筛选匹配：${visible} 篇深度文章`;
+      }
+      if (postEmpty) {
+        postEmpty.style.display = visible === 0 ? 'block' : 'none';
+      }
+    }
 
     postBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         postBtns.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        const targetCat = btn.getAttribute('data-cat');
-
-        postCards.forEach((card) => {
-          const cardCat = card.getAttribute('data-cat');
-          (card as HTMLElement).style.display = (targetCat === '全部文章' || cardCat === targetCat) ? 'flex' : 'none';
-        });
+        currentPostCat = btn.getAttribute('data-cat') || '全部文章';
+        applyPostFilters();
       });
     });
+
+    if (postSearch) {
+      postSearch.addEventListener('input', (e) => {
+        currentPostQuery = (e.target as HTMLInputElement).value.trim().toLowerCase();
+        applyPostFilters();
+      });
+    }
+
+    if (postReset) {
+      postReset.addEventListener('click', () => {
+        if (postSearch) postSearch.value = '';
+        currentPostQuery = '';
+        currentPostCat = '全部文章';
+        postBtns.forEach((b) => b.classList.remove('active'));
+        if (postBtns.length > 0) postBtns[0].classList.add('active');
+        applyPostFilters();
+      });
+    }
   </script>
 
   <style>

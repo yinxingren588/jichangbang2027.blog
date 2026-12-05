@@ -26,7 +26,7 @@ const list = limit ? AIRPORT_LIST.slice(0, limit) : AIRPORT_LIST;
     </thead>
     <tbody>
       {list.map((item) => (
-        <tr data-category={item.categoryTag}>
+        <tr data-category={item.categoryTag} data-price={item.price.replace(/[^0-9.]/g, '') || '999'} data-rank={item.rank} data-has-coupon={item.couponCode ? '1' : '0'} data-has-forever={item.traffic.includes('买断') || item.plans.some(p => p.cycle.includes('一次性') || p.cycle.includes('终身')) ? '1' : '0'}>
           <td>
             <span class={`card-rank-badge ${item.rank === 1 ? 'rank-1' : item.rank === 2 ? 'rank-2' : item.rank === 3 ? 'rank-3' : 'rank-normal'}`} style="width: 26px; height: 26px; font-size: 0.85rem; display: inline-flex;">
               {item.rank}
@@ -41,6 +41,8 @@ const list = limit ? AIRPORT_LIST.slice(0, limit) : AIRPORT_LIST;
                   class="brand-logo-table"
                   width="36"
                   height="36"
+                  loading="lazy"
+                  decoding="async"
                 />
               </a>
               <div style="min-width: 0;">

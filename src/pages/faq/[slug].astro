@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import { FAQS_DATA } from '../../data/faqs';
-import { getAirportLogoByName } from '../../data/airports';
+import { AIRPORT_LIST, getAirportLogoByName } from '../../data/airports';
 
 export async function getStaticPaths() {
   const faqs = await getCollection('faqs');
@@ -188,7 +188,7 @@ const categoryPillColors: Record<string, string> = {
           ⬅️ 返回 FAQ 知识库总览
         </a>
         <a href="/ranking" class="btn-primary" style="padding: 0.65rem 1.75rem;">
-          🔥 查看全部 35 家 2027 机场排行榜 ➔
+          🔥 查看全部 {AIRPORT_LIST.length} 家 2027 机场排行榜 ➔
         </a>
       </div>
     </article>

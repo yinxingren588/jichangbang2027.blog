@@ -16,7 +16,15 @@ const categoryColors: Record<string, string> = {
 };
 ---
 
-<article class="airport-card" id={`airport-${airport.id}`} data-category={airport.categoryTag}>
+<article
+  class="airport-card"
+  id={`airport-${airport.id}`}
+  data-category={airport.categoryTag}
+  data-price={airport.price.replace(/[^0-9.]/g, '') || '999'}
+  data-rank={airport.rank}
+  data-has-coupon={airport.couponCode ? '1' : '0'}
+  data-has-forever={airport.traffic.includes('买断') || airport.plans.some(p => p.cycle.includes('一次性') || p.cycle.includes('终身')) ? '1' : '0'}
+>
   <div class="card-top">
     <div class={`card-rank-badge ${airport.rank === 1 ? 'rank-1' : airport.rank === 2 ? 'rank-2' : airport.rank === 3 ? 'rank-3' : 'rank-normal'}`} style="flex-shrink: 0;">
       #{airport.rank}
@@ -27,6 +35,8 @@ const categoryColors: Record<string, string> = {
       class="brand-logo-card"
       width="48"
       height="48"
+      loading="lazy"
+      decoding="async"
     />
     <div class="card-name-group">
       <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
